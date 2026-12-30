@@ -1,2 +1,11 @@
-# open-media
-OPEN MEDIA — music streaming frontend
+# OPEN MEDIA
+
+سایت عمومی موزیک روی GitHub Pages، بدون دیتابیس و بدون حساب کاربری.
+
+- صفحه عمومی: `https://amir3m.github.io/open-media/`
+- داشبورد مدیریت: `https://amir3m.github.io/open-media/admin/`
+- کاتالوگ آهنگ‌ها: `tracks.json`
+
+داشبورد با توکن گیت‌هاب صاحب سایت کار می‌کند؛ توکن فقط در مرورگر صاحب سایت ذخیره می‌شود
+و داشبورد با آن فایل `tracks.json` و کاورها را در همین مخزن ذخیره می‌کند.
+بدون توکن، هیچ‌کس نمی‌تواند آهنگی پست کند.

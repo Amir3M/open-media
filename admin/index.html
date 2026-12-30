@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>داشبورد OPEN MEDIA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101114'/%3E%3Cpath d='M38 28v34.5a12 12 0 1 1-6-10.4V28h6zm0 0h30v10H38z' fill='%23ffd600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">OM</div>
+    <div>
+      <h1>داشبورد OPEN MEDIA</h1>
+      <div class="sub">فقط صاحب سایت می‌تونه آهنگ پست کنه</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="تغییر تم"></button>
+  </header>
+
+  <section class="panel" id="loginPanel">
+    <h2>ورود مدیر</h2>
+    <p class="hint">
+      برای پست کردن، توکن گیت‌هاب خودت رو اینجا وارد کن. توکن فقط روی همین دستگاه و مرورگرت ذخیره می‌شه و هیچ‌جا فرستاده نمی‌شه جز خود گیت‌هاب.
+      توکن رو هیچ‌وقت توی چت یا برای کسی نفرست.
+    </p>
+    <p class="hint">
+      ساخت توکن: گیت‌هاب ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token.
+      در بخش Repository access فقط مخزن <code>open-media</code> رو انتخاب کن و در Permissions فقط <code>Contents: Read and write</code> رو بده.
+    </p>
+    <div class="form">
+      <div class="field full">
+        <label>توکن گیت‌هاب <b>*</b></label>
+        <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" dir="ltr">
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="loginBtn">ورود</button>
+    </div>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <div id="dash" hidden>
+    <section class="panel">
+      <div class="row">
+        <h2 style="flex:1" id="formTitle">افزودن آهنگ جدید</h2>
+        <button class="btn" id="logoutBtn">خروج</button>
+      </div>
+      <form class="form" id="trackForm">
+        <div class="field"><label>عنوان آهنگ <b>*</b></label><input type="text" id="f-title" required></div>
+        <div class="field"><label>خواننده <b>*</b></label><input type="text" id="f-artist" required></div>
+        <div class="field"><label>آلبوم</label><input type="text" id="f-album"></div>
+        <div class="field"><label>ژانر</label><input type="text" id="f-genre"></div>
+        <div class="field"><label>زبان</label><input type="text" id="f-language" placeholder="فارسی"></div>
+        <div class="field"><label>مدت</label><input type="text" id="f-duration" placeholder="3:45" dir="ltr"></div>
+        <div class="field"><label>تاریخ انتشار</label><input type="date" id="f-releaseDate"></div>
+        <div class="field"><label>کیفیت</label><input type="text" id="f-quality" placeholder="320" dir="ltr"></div>
+        <div class="field full"><label>توضیحات</label><textarea id="f-description"></textarea></div>
+        <div class="field full">
+          <label>کاور — لینک عکس یا آپلود از دستگاه</label>
+          <div class="row">
+            <div class="cover-preview" id="coverPreview">بدون کاور</div>
+            <div style="flex:1;min-width:220px">
+              <input type="url" id="f-cover" placeholder="https://…" dir="ltr">
+              <div style="margin-top:8px"><input type="file" id="coverFile" accept="image/*"></div>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label>نام منبع <b>*</b></label><input type="text" id="f-sourceName" required></div>
+        <div class="field"><label>لینک صفحه منبع</label><input type="url" id="f-sourceUrl" placeholder="https://…" dir="ltr"></div>
+        <div class="field full">
+          <label>لینک پخش موزیک <b>*</b></label>
+          <input type="url" id="f-streamUrl" placeholder="https://…" dir="ltr" required>
+          <span class="hint" id="driveHint"></span>
+        </div>
+        <div class="field">
+          <label>وضعیت</label>
+          <select id="f-status">
+            <option value="published">منتشرشده</option>
+            <option value="draft">پیش‌نویس</option>
+          </select>
+        </div>
+      </form>
+      <div class="row" style="margin-top:16px">
+        <button class="btn primary" id="saveBtn">ذخیره و انتشار</button>
+        <button class="btn" id="cancelEditBtn" hidden>لغو ویرایش</button>
+        <button class="btn" id="previewBtn">تست پخش</button>
+      </div>
+      <div class="msg" id="formMsg"></div>
+      <audio id="previewAudio" controls style="width:100%;margin-top:12px" hidden></audio>
+    </section>
+
+    <section class="panel">
+      <h2>آهنگ‌های ثبت‌شده</h2>
+      <div class="search" style="margin-top:12px">
+        <input id="adminSearch" type="text" placeholder="جستجو…">
+        <select id="statusFilter" style="border-radius:999px;padding:0 14px">
+          <option value="">همه</option>
+          <option value="published">منتشرشده</option>
+          <option value="draft">پیش‌نویس</option>
+        </select>
+      </div>
+      <div class="list" id="trackList"></div>
+      <div class="msg" id="listMsg"></div>
+    </section>
+  </div>
+</div>
+<script src="../assets/admin.js"></script>
+</body>
+</html>

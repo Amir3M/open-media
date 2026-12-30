@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPEN MEDIA</title>
+<meta name="description" content="OPEN MEDIA — گوش دادن به موزیک">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101114'/%3E%3Cpath d='M38 28v34.5a12 12 0 1 1-6-10.4V28h6zm0 0h30v10H38z' fill='%23ffd600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">OM</div>
+    <div>
+      <h1>OPEN MEDIA</h1>
+      <div class="sub">موزیک گوش بده، بدون حساب کاربری</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="تغییر تم"></button>
+  </header>
+
+  <div class="search">
+    <input id="search" type="text" placeholder="جستجوی آهنگ یا خواننده…">
+  </div>
+
+  <main id="catalog"></main>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="player-row">
+    <div class="p-cover" id="pCover"></div>
+    <div class="p-info">
+      <div class="p-title" id="pTitle"></div>
+      <div class="p-sub" id="pSub"></div>
+    </div>
+    <button class="main-play" id="playBtn" aria-label="پخش یا توقف"></button>
+  </div>
+  <div class="progress">
+    <span id="cur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0">
+    <span id="dur">0:00</span>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="assets/app.js"></script>
+</body>
+</html>
